@@ -292,8 +292,8 @@ def refresh_all():
         msg=wa_message(context)
         if kind=='safety':txt=re.sub(r'<a class="whatsapp-float"[\s\S]*?</a>','',txt)
         else:
-            txt=re.sub(r'<a class="whatsapp-float"[\s\S]*?</a>',f'<a class="whatsapp-float" href="{E(msg,quote=True)}" target="_blank" rel="noopener" aria-label="Ask Northamptonshire Tutoring about {E(context,quote=True)} on WhatsApp"><i class="bi bi-whatsapp" aria-hidden="true"></i><span>Message us</span></a>',txt,count=1)
-            if 'class="whatsapp-float"' not in txt:txt=txt.replace('</body>',f'<a class="whatsapp-float" href="{E(msg,quote=True)}" target="_blank" rel="noopener" aria-label="Message on WhatsApp"><i class="bi bi-whatsapp" aria-hidden="true"></i><span>Message us</span></a></body>')
+            txt=re.sub(r'<a class="whatsapp-float"[\s\S]*?</a>',f'<a class="whatsapp-float" href="{E(msg,quote=True)}" target="_blank" rel="noopener" aria-label="Ask Northamptonshire Tutoring about {E(context,quote=True)} on WhatsApp"><i class="bi bi-whatsapp" aria-hidden="true"></i><span>Chat on WhatsApp</span></a>',txt,count=1)
+            if 'class="whatsapp-float"' not in txt:txt=txt.replace('</body>',f'<a class="whatsapp-float" href="{E(msg,quote=True)}" target="_blank" rel="noopener" aria-label="Message on WhatsApp"><i class="bi bi-whatsapp" aria-hidden="true"></i><span>Chat on WhatsApp</span></a></body>')
         # Pre-fill every WhatsApp contact link, not only the floating action.
         # Keep existing explicit messages intact; never place form contents in the URL.
         txt=re.sub(r'(href=["\']https://wa\.me/447480231362)(["\'])',
