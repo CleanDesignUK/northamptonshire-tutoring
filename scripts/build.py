@@ -268,6 +268,8 @@ def location_page(p):
     name=p['name'];path='/locations/'+p['slug']+'.html'
     title='Online GCSE & A-Level Tutors in '+name
     lead=f"Looking for a trusted online tutor in {name}? Our wider NWT Group network helps families in {name} find one-to-one Primary, KS3, GCSE and A-Level subject specialists, with exam-board-relevant lessons, straightforward prices and flexible online delivery."
+    if p['slug'] == 'kettering':
+        lead='One-to-one online lessons for Kettering pupils, from primary to sixth form. Tuition starts at £23 per hour up to GCSE and £28 per hour at A-Level. Tell us the subject and a question your child found difficult.'
     body=hero_page(title,lead,[('Areas we cover','/areas.html'),(name,None)],'Online tutoring in '+p['zone'])
     if p['slug'] == 'kettering':
         body += '''<section class="section section-soft" aria-labelledby="kettering-help">
@@ -279,8 +281,13 @@ def location_page(p):
             <li><a href="/science-tutoring-northamptonshire.html">GCSE Science</a> from £23/hr. Tell us whether they study Combined or separate sciences and which paper they found hardest.</li>
             <li><a href="/chemistry-tutoring-northamptonshire.html">A-Level Chemistry</a> from £28/hr. For a calculation question, mention whether the difficulty was choosing the formula, converting units or using the mole ratio.</li>
           </ul>
-          <p>For a tutor match, include the year group, one example and the evenings that suit you. If you are unsure of the exam board, leave it out.</p>
-          <a class="btn btn-pink" href="/contact.html">Ask about online lesson times</a>
+          <h3>Try a GCSE Maths question before you enquire</h3>
+          <p>Three identical tickets plus a £2 booking fee cost £29 altogether. How much is one ticket?</p>
+          <details><summary>Show the method and what to practise next</summary>
+          <p>Take off the single £2 fee first. That leaves £27 for three tickets, so each costs £9. Check by calculating 3 × £9 + £2 = £29.</p>
+          <p>If your child divided £29 by three first, draw three tickets and one separate fee. If they solved it mentally, ask them to write the equation 3x + 2 = 29 and explain what x stands for.</p></details>
+          <p>For help with word problems, ask about Martin, who teaches Maths and Combined Science. Include the year group, subject and evenings that suit you. We will check the tutor’s rate and availability.</p>
+          <a class="btn btn-pink" href="/contact.html?area=kettering#contact-enquiry">Ask about online lesson times</a>
         </div></section>'''
     body+=f'''<section class="section"><div class="container"><div class="row g-5"><div class="col-lg-7 area-content"><span class="eyebrow">Tutoring for {E(name)} families</span><h2>One-to-one GCSE, A-Level and school tutoring in {E(name)}</h2><p>{E(p['specific'])}</p><p>{E(p['benefit'])}</p><p>Ask us about <strong>Maths, Physics, Chemistry, Biology, English Language, English Literature, History, Geography, French, Economics, Politics, Combined Science and other subjects</strong>. Lessons can be tailored to the student's year group and exam board, including AQA, Edexcel, OCR and other UK qualifications where applicable.</p><h3 class="fs-5 mt-4">Common tutoring requests in {E(name)}</h3><ul><li>{E(p['focus'])}</li><li>Year 10 and Year 11 GCSE mock and final-exam preparation</li><li>KS3 confidence-building and sixth-form A-Level practice</li></ul>{button('Find a tutor in '+name)}</div><div class="col-lg-5"><div class="area-panel"><h3>Areas around {E(name)}</h3><p>Online tutoring is available to families in {E(name)} and nearby places, including:</p><ul>'''+''.join(f'<li><i class="bi bi-geo-alt" aria-hidden="true"></i> {E(n)}</li>' for n in p['nearby'])+f'''</ul><p class="form-note mb-0">Lessons are online, not at a local tutoring centre.</p></div><div class="mt-3 subject-feature-image" style="min-height:220px;max-height:260px"><img src="/assets/images/study-session.webp" alt="Books and notes for one-to-one online tuition" loading="lazy" width="960" height="600"></div></div></div></div></section>'''
     body+='''<section class="section section-soft"><div class="container"><div class="section-heading"><span class="eyebrow">Subjects available</span><h2>Choose the right online tutoring subject</h2><p>From GCSE Maths, English, History and French to A-Level Physics, Economics and Politics, find out what learning support we offer.</p></div>'''+subject_cards()+'''</div></section>'''

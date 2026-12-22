@@ -1,5 +1,9 @@
 (() => {
   'use strict';
+  const enquiry = document.getElementById('contact-enquiry-message');
+  if (enquiry && new URLSearchParams(location.search).get('area') === 'kettering' && !enquiry.value.trim()) {
+    enquiry.placeholder = 'For a pupil in Kettering, include the subject, year group, a difficult topic and suitable evenings.';
+  }
   document.querySelectorAll('[data-year]').forEach(el => {el.textContent = String(new Date().getFullYear());});
   const path = location.pathname === '/' ? '/' : location.pathname.replace(/\/$/, '');
   document.querySelectorAll('.navbar a.nav-link').forEach(a => {if (a.getAttribute('href') === path) a.classList.add('active');});
