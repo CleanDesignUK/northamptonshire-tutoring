@@ -304,8 +304,13 @@ def refresh_all():
         p.write_text(txt,encoding='utf8');count+=1
     sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     urls=['/' if p.name=='index.html' else '/'+p.relative_to(ROOT).as_posix() for p in sorted(pages)]
+    posts=json.loads((ROOT/'data/blog.json').read_text(encoding='utf-8'))
+    blog_dates={'/blog/'+post['slug']+'.html':post['date'] for post in posts}
+    if blog_dates:
+        blog_dates['/blog.html']=max(blog_dates.values())
     for u in sorted(urls,key=lambda x:(x!='/ ',x)):
-        sitemap+=f'<url><loc>{DOMAIN+u}</loc><lastmod>2026-11-11</lastmod></url>\n'
+        lastmod=blog_dates.get(u,'2026-11-11')
+        sitemap+=f'<url><loc>{DOMAIN+u}</loc><lastmod>{lastmod}</lastmod></url>\n'
     (ROOT/'sitemap.xml').write_text(sitemap+'</urlset>\n',encoding='utf8')
     print('Refreshed',count,'HTML pages; added full local service schema, footer crest, unique layouts and navigation')
 
