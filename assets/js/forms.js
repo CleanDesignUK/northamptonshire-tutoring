@@ -19,7 +19,7 @@
      if(Date.now()-createdAt<1200){say('Please check your details and try again.','error');return;}
      if(Date.now()-lastSubmitAt<15000){say('Please wait before submitting again.','error');return;}
      const phone=String(form.elements.phone?.value||'').replace(/[\s()\-+.]/g,'');
-     if(!/^\d{7,15}$/.test(phone)){say('Please enter a valid telephone number.','error');form.elements.phone?.focus();return;}
+     if(form.elements.phone?.value.trim() && !/^\d{7,15}$/.test(phone)){say('Please enter a valid telephone number.','error');form.elements.phone?.focus();return;}
      lastSubmitAt=Date.now();
      submit.disabled=true;submit.innerHTML='Sending… <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>';
      say('Sending your enquiry…','');
@@ -27,6 +27,7 @@
      const timeout = setTimeout(() => controller.abort(),20000);
      try{
        const payload=Object.fromEntries(new FormData(form).entries());
+       payload.enquiry_page=location.pathname;
        delete payload.redirect;
        payload.botcheck=false;
        const response=await fetch('https://api.web3forms.com/submit',{method:'POST',signal:controller.signal,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)});
