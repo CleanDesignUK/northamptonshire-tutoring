@@ -150,6 +150,11 @@ def page_classification(path):
     return {'about.html':'about','contact.html':'contact','areas.html':'areas','blog.html':'blog','privacy.html':'policy','cookie-policy.html':'policy'}.get(path,'general')
 
 def offer_panel(path,kind,variant):
+    # Replace generic repeated subject copy with specific lesson choices.
+    if path == 'maths-tutoring-northamptonshire.html':
+        return '<section class="insight-section insight-variant-0" aria-label="Online lesson options"><div class="container"><div class="insight-side insight-dark"><h2>What cost marks on the last Maths paper?</h2><p>Start with one GCSE Maths lesson. Bring a question that went wrong, work through the difficult step and try a new one without hints. Online tuition starts at £23 an hour. We’ll confirm your tutor and rate first.</p><div class="d-flex flex-wrap gap-3 align-items-center"><a href="/contact.html?lesson=maths-review#contact-enquiry" class="btn btn-pink">Check times for one lesson</a><a class="text-white" href="https://wa.me/447480231362?text=Hello%20Northamptonshire%20Tutoring%2C%20could%20I%20have%20the%20price%20and%20available%20times%20for%20one%2060-minute%20online%20GCSE%20Maths%20lesson%20to%20work%20through%20a%20mock%20or%20practice%20question%3F" target="_blank" rel="noopener">Ask on WhatsApp</a></div><p class="mt-3 mb-0"><a class="text-white" href="/contact.html?lesson=a-level-maths#contact-enquiry">Studying A-Level Maths? Check tutor times and prices from £28 an hour</a></p><p class="mt-2 mb-0"><a class="text-white" href="/contact.html?lesson=maths-english#contact-enquiry">Ask for separate GCSE Maths and English prices</a></p></div></div></section>'
+    if path == 'chemistry-tutoring-northamptonshire.html':
+        return '<section class="insight-section insight-variant-0" aria-label="Online lesson options"><div class="container"><div class="insight-side insight-dark"><h2>Where does the Chemistry calculation go wrong?</h2><p>Bring a question on moles or reacting masses. Work through the units, the equation and the calculation, then try another question independently. Online A-Level Chemistry starts at £28 an hour. We’ll confirm the exact price before you book.</p><div class="d-flex flex-wrap gap-3 align-items-center"><a href="/contact.html?lesson=a-level-chemistry#contact-enquiry" class="btn btn-pink">Check A-Level Chemistry times</a><a class="text-white" href="https://wa.me/447480231362?text=Hello%20Northamptonshire%20Tutoring%2C%20could%20I%20check%20the%20hourly%20price%20and%20available%20times%20for%20one-to-one%20online%20A-Level%20Chemistry%20tutoring%3F" target="_blank" rel="noopener">Ask on WhatsApp</a></div><p class="mt-3 mb-0"><a class="text-white" href="/contact.html?lesson=chemistry-maths#contact-enquiry">Need separate Maths support too? Compare both subjects</a></p></div></div></section>'
     if kind=='service':
         label=path.removesuffix('.html').removesuffix('-tutoring-northamptonshire').replace('-',' ').title()
         subj=next((s for s in SUBJECTS if s['slug']+'.html'==path),None)
@@ -279,6 +284,8 @@ def refresh_all():
         variant=int(hashlib.md5(rel.encode()).hexdigest(),16)%10
         if '<body' in txt:
             txt=re.sub(r'<body(?:\s[^>]*)?>',f'<body class="page-{kind} layout-{variant}" data-layout="{variant}">',txt,count=1)
+        if rel == 'chemistry-tutoring-northamptonshire.html':
+            txt=re.sub(r'<section class="insight-section [^"]*"[\s\S]*?</section>', '', txt, count=1)
         if kind in ('service','town') and 'insight-section' not in txt:
             m=re.search(r'<section class="page-hero"[\s\S]*?</section>',txt)
             if m:

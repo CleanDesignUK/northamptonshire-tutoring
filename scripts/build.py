@@ -110,6 +110,8 @@ def base(title,desc,path,body,extra_schema=None,ogtype='website'):
 </body></html>'''
     # SRI must match official JS CDN. We avoid a potentially wrong SRI hash by removing it.
     head=head.replace(' integrity="sha384-ENjdO4Dr2bkBIFxQpeo9MfN07P45sQ+eJA9l+ItC6Vzu6F8V+/TJcDiY/7ZmTT"','')
+    if path in ('/index.html', '/', '/contact.html'):
+        head=head.replace('</head>', '<link rel="stylesheet" href="/assets/css/tuition-options.css"><script defer src="/assets/js/tuition-options.js"></script></head>', 1)
     return head
 
 
@@ -143,7 +145,7 @@ def form(id='enquiry-form',subject='New Northamptonshire Tutoring enquiry',intro
 <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none!important" aria-hidden="true">
 <div class="row g-3"><div class="col-12"><label class="form-label" for="{id}-name">Your name <span aria-hidden="true">*</span></label><input class="form-control" id="{id}-name" name="name" type="text" autocomplete="name" placeholder="Parent or student name" minlength="2" maxlength="100" required></div>
 <div class="col-md-6"><label class="form-label" for="{id}-email">Email address *</label><input class="form-control" id="{id}-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="200" required></div>
-<div class="col-md-6"><label class="form-label" for="{id}-phone">Phone number *</label><input class="form-control" id="{id}-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="07… or +44…" minlength="7" maxlength="25" required></div>
+<div class="col-md-6"><label class="form-label" for="{id}-phone">Phone (optional)</label><input class="form-control" id="{id}-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="07… or +44…" minlength="7" maxlength="25"></div>
 
 <div class="col-12"><label class="form-label" for="{id}-message">How can we help? *</label><textarea class="form-control" id="{id}-message" name="message" rows="3" minlength="10" maxlength="4000" placeholder="e.g. Year 10 GCSE Maths Higher Tier, AQA. Needs help with algebra and exam questions. Available Tuesdays after 5pm." required></textarea></div>
 </div><button class="btn btn-pink form-button" type="submit">Request my tutor match</button>

@@ -1,0 +1,30 @@
+/* Optional, local-only tuition choices inside the existing enquiry form. */
+form .tuition-options {
+  background: #f1f5ff; border-radius: .65rem; color: #12205b;
+  margin: .28rem 0 .55rem; padding: 0; text-align: left;
+  font-family: inherit; font-size: .9rem; line-height: 1.4; letter-spacing: normal;
+}
+form .tuition-options > summary {
+  display: list-item; min-height: 40px; padding: .65rem .8rem; margin: 0;
+  font: inherit; font-weight: 700; color: #13266b; text-transform: none; cursor: pointer;
+  list-style: disclosure-closed inside; background: transparent; text-align: left;
+}
+form .tuition-options[open] > summary { list-style-type: disclosure-open; }
+form .tuition-options > summary::after { content: none; }
+form .tuition-options .tuition-help { margin: 0; padding: 0 .8rem .55rem; font-weight: 400; }
+form .tuition-options .tuition-picks { display: flex; flex-wrap: wrap; padding: 0 .7rem .55rem; gap: .36rem; }
+form .tuition-options .tuition-picks button {
+  appearance: none; margin: 0; border: 1px solid #b3c2e0; border-radius: 1.35rem;
+  background: white; color: #172863; padding: .44rem .72rem; font: inherit;
+  font-weight: 650; cursor: pointer; width: auto; height: auto; min-height: 40px;
+  box-shadow: none; letter-spacing: normal; text-transform: none; transform: none;
+}
+form .tuition-options .tuition-picks button:hover { border-color: #293e88; }
+form .tuition-options .tuition-picks button[aria-pressed="true"] { background: #13266b; color: #fff; }
+form .tuition-options .tuition-picks button[aria-pressed="true"]::before { content: "✓ "; }
+form .tuition-options :is(button, summary):focus-visible { outline: 3px solid #9c1968; outline-offset: 2px; }
+form .tuition-options .tuition-note:not(:empty) { display: block; font-size: .85rem; color: #243574; font-weight: 500; padding: 0 .8rem .65rem; }
+
+form .tuition-hint { display: block; margin-top: .45rem; color: inherit; font: inherit; font-size: .86rem; font-weight: 500; line-height: 1.45; }
+
+#contact-enquiry {scroll-margin-top: 7.5rem;}
